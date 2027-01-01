@@ -1,0 +1,287 @@
+/* Change these colors to restyle the whole app */
+:root {
+  --sky-top: #1f5f8b;
+  --sky-bottom: #8fc1d9;
+  --card: #ffffff;
+  --panel: #eef5f9;
+  --text: #16303f;
+  --muted: #516b7a;
+  --accent: #b84a14;
+}
+
+/* script.js adds the "night" class when it is dark in the chosen city */
+body.night {
+  color-scheme: dark;
+  --sky-top: #0b1626;
+  --sky-bottom: #2b4260;
+  --card: #15263a;
+  --panel: #1f3550;
+  --text: #edf4fa;
+  --muted: #a9bfd1;
+  --accent: #ffb45e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  padding: 32px 16px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--text);
+  background: linear-gradient(var(--sky-top), var(--sky-bottom)) fixed;
+}
+
+ul {
+  list-style: none;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--card);
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+}
+
+h3 {
+  margin: 28px 0 10px;
+  font-size: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Search */
+.search {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  padding: 11px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--card);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button.secondary {
+  color: var(--accent);
+  background: transparent;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.suggestions {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 6px;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.suggestions button {
+  width: 100%;
+  white-space: normal;
+  border: 0;
+  font-weight: 400;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+}
+
+.suggestions button:hover,
+.suggestions button:focus-visible {
+  opacity: 1;
+  background: var(--panel);
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.message.error {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Current weather */
+.current {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.current-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.temperature {
+  margin-top: 8px;
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.description {
+  font-size: 1.15rem;
+}
+
+.big-icon {
+  font-size: 5rem;
+  line-height: 1.1;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+dd {
+  font-weight: 600;
+}
+
+/* Hourly forecast */
+.hourly {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.hourly li {
+  flex: 0 0 68px;
+  text-align: center;
+}
+
+.hourly .icon {
+  display: block;
+  margin: 4px 0;
+  font-size: 1.6rem;
+}
+
+.rain {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Daily forecast */
+.daily li {
+  display: grid;
+  grid-template-columns: 1fr 36px 1.6fr 64px 84px;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--panel);
+}
+
+.daily .icon {
+  font-size: 1.4rem;
+}
+
+.daily .range {
+  text-align: right;
+  font-weight: 600;
+}
+
+footer {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+  }
+
+  .app {
+    padding: 18px;
+  }
+
+  .temperature {
+    font-size: 3.5rem;
+  }
+
+  .big-icon {
+    font-size: 3.5rem;
+  }
+
+  .details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .daily li {
+    grid-template-columns: 1fr 32px 60px 80px;
+  }
+
+  .daily .text {
+    display: none;
+  }
+}
